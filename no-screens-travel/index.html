@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Screens Travel</title>
+<style>
+:root{color-scheme:light dark;--bg:#e8f4f3;--ink:#0d3b45;--card:#fff;--sea:#00796f;--sun:#ffc83d}
+@media(prefers-color-scheme:dark){:root{--bg:#08252c;--ink:#e3f4f2;--card:#10353e;--sea:#63d2c4}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Trebuchet MS",system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding:24px 18px 48px}
+h1{font-size:2.5rem;line-height:1.05;margin:0 0 12px}
+h2{margin:32px 0 8px;font-size:1.3rem}
+.pass{background:var(--card);border-radius:18px;overflow:hidden}
+.pass div{padding:16px}
+.money{border-top:3px dashed var(--bg);font-size:2rem;font-weight:bold}
+.money small{display:block;font-size:.9rem;font-weight:normal}
+button{width:100%;border:0;padding:16px;background:var(--sun);color:#0d3b45;font:bold 1rem inherit;font-family:inherit;cursor:pointer}
+a{color:var(--sea)}
+</style>
+</head>
+<body>
+<main>
+<h1>Plan your trip by just asking</h1>
+<p>An AI agent searches, books, changes and cancels, and keeps every rupee counted.</p>
+<section class="pass" aria-live="polite">
+<div><strong id="say">“Goa for 3 people, budget ₹60,000.”</strong><br><span id="did">Trip created.</span></div>
+<div class="money"><span id="left">₹60,000</span><small>left in budget</small></div>
+<button id="next">Say the next request</button>
+</section>
+<p>Sample demo with made-up prices.</p>
+<h2>What it does</h2>
+<p>Compares flights, stays and activities, builds the itinerary, applies cancellation fees and splits the cost between travellers.</p>
+<h2>For businesses</h2>
+<p>Travel agents, hotels and event teams could connect the same idea to their own booking system.</p>
+<h2>Built by Rabia Nasir</h2>
+<p><a href="https://github.com/Rabia-Nasir">See my GitHub</a></p>
+</main>
+<script>
+const steps=[["“Goa for 3 people, budget ₹60,000.”","Trip created.",60000],
+["“Book the 11:30 flight and Sea View Stay.”","₹13,500 flight and ₹19,200 stay booked.",27300],
+["“Switch to the cheaper hotel.”","₹17,280 refunded after a ₹1,920 fee. ₹9,000 charged.",35580],
+["“Add scuba diving.”","₹7,500 booked.",28080],
+["“Cancel the scuba.”","₹7,500 refunded.",35580]];
+let i=0;
+const $=id=>document.getElementById(id);
+$("next").onclick=()=>{i=(i+1)%steps.length;const[a,b,c]=steps[i];$("say").textContent=a;$("did").textContent=b;$("left").textContent="₹"+c.toLocaleString("en-IN");$("next").textContent=i==steps.length-1?"Start again":"Say the next request"};
+</script>
+</body>
+</html>
